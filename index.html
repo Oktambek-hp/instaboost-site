@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InstaBoost.uz</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#081223,#0d1f44);color:#fff;min-height:100vh}.wrap{max-width:1100px;margin:auto;padding:30px}.hero{text-align:center;padding:40px 20px}.hero h1{font-size:42px;margin-bottom:10px}.hero p{opacity:.9}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:30px 0}.card{background:#ffffff10;border:1px solid #ffffff22;padding:20px;border-radius:18px;backdrop-filter:blur(8px);box-shadow:0 10px 25px rgba(0,0,0,.2)}.card h3{margin-bottom:10px}.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.price{background:#fff;color:#111;padding:24px;border-radius:20px}.price h3{margin-bottom:10px}.btn{display:inline-block;margin-top:14px;background:#6c63ff;color:#fff;text-decoration:none;padding:12px 18px;border-radius:12px;font-weight:700}.btn:hover{background:#574cff}.form{margin:40px auto;max-width:500px;background:#ffffff10;padding:24px;border-radius:20px}.form input,.form select{width:100%;padding:12px;margin:8px 0;border:none;border-radius:10px}.footer{text-align:center;padding:30px;opacity:.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="hero">
+<h1>Instagram profilingizni tez rivojlantiring 🚀</h1>
+<p>Parol talab qilinmaydi • Tez yetkazib berish • 24/7 yordam</p>
+</section>
+<section class="grid">
+<div class="card"><h3>🔒 100% Xavfsiz</h3><p>Faqat username orqali ishlaymiz.</p></div>
+<div class="card"><h3>⚡ Tez Boshlanish</h3><p>Buyurtmalar 5-15 daqiqada boshlanadi.</p></div>
+<div class="card"><h3>📈 Real O'sish</h3><p>Profilingiz kuchli ko'rinadi.</p></div>
+<div class="card"><h3>💬 Support</h3><p>Telegram orqali yordam.</p></div>
+</section>
+<section class="pricing">
+<div class="price"><h3>100 Follower</h3><p>0 so'm</p><a href="#buy" class="btn">Buyurtma</a></div>
+<div class="price"><h3>500 Follower</h3><p>15,000 so'm</p><a href="#buy" class="btn">Buyurtma</a></div>
+<div class="price"><h3>1000 Follower</h3><p>25,000 so'm</p><a href="#buy" class="btn">Buyurtma</a></div>
+</section>
+<section class="form" id="buy">
+<h2>Buyurtma berish</h2>
+<input placeholder="Instagram username">
+<select><option>Followers</option><option>Likes</option><option>Views</option></select>
+<select><option>100 ta</option><option>500 ta</option><option>1000 ta</option></select>
+<a href="#" class="btn">Telegramga o'tish</a>
+</section>
+<div class="footer">© 2026 InstaBoost.uz</div>
+</div>
+<form id="orderForm">
+  <input id="username" placeholder="Instagram username" required>
+  <input id="phone" placeholder="Telefon raqam" required>
+  <select id="service">
+    <option>Followers</option>
+    <option>Likes</option>
+    <option>Views</option>
+  </select>
+  <button type="submit">Buyurtma yuborish</button>
+</form>
+
+<script>
+document.getElementById("orderForm").addEventListener("submit", async function(e){
+ e.preventDefault();
+
+ const token = "8704903974:AAEi6ST3DwROiZda8lWhIOwA-ia8PTI0tKs";
+ const chatId = "7379534774";
+
+ const text =
+`Yangi buyurtma:
+Username: ${username.value}
+Telefon: ${phone.value}
+Xizmat: ${service.value}`;
+
+ await fetch(`https://api.telegram.org/bot${token}/sendMessage`,{
+   method:"POST",
+   headers:{ "Content-Type":"application/json"},
+   body: JSON.stringify({
+     chat_id: chatId,
+     text: text
+   })
+ });
+
+ alert("Buyurtma yuborildi!");
+});
+</script>
+</body>
+</html>
